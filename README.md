@@ -7,4 +7,4 @@ Hier liegen nur die fertigen Versionen des Spiels für Windows.
 1. ZIP entpacken und `Wodkaberg.exe` starten.
 2. Falls Windows warnt, weil die Exe nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“.
 
-Ab Version 0.2 hält sich das Spiel selbst aktuell.
+Ab Version 0.1.2 hält sich das Spiel selbst aktuell.
