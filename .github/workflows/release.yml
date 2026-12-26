@@ -1,5 +1,5 @@
 # Macht aus einem hochgeladenen Zweig "neu/<Version>" eine Veröffentlichung.
-# Der Zweig enthält Wodkaberg.zip in Teilen und version.json, erzeugt von tools/release.py im Spiel-Repository.
+# Der Zweig enthält Wodkaberg.zip (Windows) und Wodkaberg-Mac.zip in Teilen und version.json, erzeugt von tools/release.py im Spiel-Repository.
 name: Version veröffentlichen
 on:
   push:
@@ -23,8 +23,11 @@ jobs:
           cat Wodkaberg.zip.* > Wodkaberg.zip
           [ "$(stat -c %s Wodkaberg.zip)" = "$(jq -r .zip_size version.json)" ]
           [ "$(unzip -p Wodkaberg.zip Wodkaberg.exe | sha256sum | cut -d' ' -f1)" = "$(jq -r .sha256 version.json)" ]
+          cat Wodkaberg-Mac.zip.* > Wodkaberg-Mac.zip
+          [ "$(stat -c %s Wodkaberg-Mac.zip)" = "$(jq -r .mac.zip_size version.json)" ]
+          [ "$(sha256sum Wodkaberg-Mac.zip | cut -d' ' -f1)" = "$(jq -r .mac.sha256 version.json)" ]
           jq -r '.notes // ""' version.json > notes.md
           # erst als Entwurf mit allen Dateien, dann freischalten: Spiele sehen nie eine halbe Version
-          gh release create "v$version" --draft --target main --title "Wodkaberg $version" --notes-file notes.md Wodkaberg.zip version.json
+          gh release create "v$version" --draft --target main --title "Wodkaberg $version" --notes-file notes.md Wodkaberg.zip Wodkaberg-Mac.zip version.json
           gh release edit "v$version" --draft=false --latest
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH"
